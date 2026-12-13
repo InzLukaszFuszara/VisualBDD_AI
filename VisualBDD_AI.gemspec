@@ -21,6 +21,7 @@ Gem::Specification.new do |spec|
   spec.bindir = "exe"
   spec.executables = ["visualbdd_ai"]
   spec.require_paths = ["lib"]
+  spec.add_dependency "base64", "~> 0.1"
   # Reads feature files for the converter (the parser Cucumber uses).
   spec.add_dependency "cucumber-gherkin", ">= 26", "< 40"
   # The Claude API is optional: add `gem "anthropic"` to your Gemfile to judge with --api.

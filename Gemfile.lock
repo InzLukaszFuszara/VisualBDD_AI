@@ -2,6 +2,7 @@ PATH
   remote: .
   specs:
     VisualBDD_AI (0.2.0)
+      base64 (~> 0.1)
       cucumber-gherkin (>= 26, < 40)
 
 GEM
