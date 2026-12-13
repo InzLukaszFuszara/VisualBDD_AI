@@ -1,6 +1,5 @@
 # SPDX-FileCopyrightText: 2026 SketchLinux contributors
 # SPDX-License-Identifier: LGPL-3.0-or-later
-# The gem's own style settings, so that it can move to its own repository as it is.
 AllCops:
   TargetRubyVersion: 3.3
   NewCops: enable

@@ -14,10 +14,10 @@ Gem::Specification.new do |spec|
                      "The sequence is reviewed against the scenario and the preferred behaviours of the " \
                      "interface by Claude: in the Claude Code chat by default, or through the Claude API " \
                      "as an option. The review is a series of [INFO], [WARNING] and [ERROR] lines."
-  spec.homepage = "https://github.com/InzLukaszFuszara/SketchLinux/tree/main/ruby/VisualBDD_AI"
+  spec.homepage = "https://github.com/InzLukaszFuszara/VisualBDD_AI"
   spec.license = "LGPL-3.0-or-later"
   spec.required_ruby_version = ">= 3.3"
-  spec.files = Dir["lib/**/*.rb", "exe/*", "templates/**/*", "README.md"]
+  spec.files = Dir["lib/**/*.rb", "exe/*", "templates/**/*", "README.md", "LICENSES/*.txt", "REUSE.toml"]
   spec.bindir = "exe"
   spec.executables = ["visualbdd_ai"]
   spec.require_paths = ["lib"]

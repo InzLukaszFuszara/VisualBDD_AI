@@ -21,8 +21,7 @@ replay` runs a plan again without Cucumber. Problems found while converting go t
   CI.
 
 The gem does not depend on any particular application. It was written for
-[SketchLinux](https://github.com/InzLukaszFuszara/SketchLinux) and lives in its repository
-for now (see [Moving to its own repository](#moving-to-its-own-repository)).
+[SketchLinux](https://github.com/InzLukaszFuszara/SketchLinux).
 
 ## Requirements
 
@@ -35,7 +34,7 @@ for now (see [Moving to its own repository](#moving-to-its-own-repository)).
 
 ```ruby
 # Gemfile
-gem "VisualBDD_AI", git: "https://github.com/InzLukaszFuszara/SketchLinux", glob: "ruby/VisualBDD_AI/*.gemspec"
+gem "VisualBDD_AI", git: "https://github.com/InzLukaszFuszara/VisualBDD_AI", branch: "main"
 gem "anthropic", "~> 2.19" # only for the API judge
 ```
 
@@ -344,17 +343,11 @@ bundle install
 bundle exec rake   # rubocop and the unit tests (offline: a fake display and a fake Claude)
 ```
 
-## Moving to its own repository
+## Development
 
-The gem has no code, test or file outside this folder, and it has its own `Gemfile`,
-`Rakefile`, `.rubocop.yml` and `.rspec`. To move it:
-
-1. Copy the history of the folder: `git subtree split --prefix=ruby/VisualBDD_AI -b visualbdd_ai`
-   and push that branch to the new repository.
-2. Add a copy of the LGPL-3.0-or-later licence text (here in `LICENSES/` at the top of the
-   SketchLinux repository) and a CI job that runs `bundle exec rake`.
-3. Change `spec.homepage` in the gemspec, and the `Install` section above.
-4. In SketchLinux, point the `Gemfile` at the new repository or the published gem.
+From the repository root, run `bundle install` and `bundle exec rake`. CI runs the same
+style checks and offline tests on pushes and pull requests, then builds the gem.
+See the [changelog](CHANGELOG.md) for release notes.
 
 ## Licence
 

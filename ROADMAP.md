@@ -7,7 +7,7 @@ commands are in [KNOWLEDGE.md](KNOWLEDGE.md); how to use the gem is in [README.m
 
 | | |
 |---|---|
-| **Status** | V0 done: version 0.1.0 is used by the SketchLinux visual suite (62 scenarios, 9 feature files). The gem still lives in the SketchLinux repository. V1 (its own repository) is next; see §7 |
+| **Status** | V1 (0.2.0) brings standalone development and CI. V2 is next. |
 | **Code, comments, commits, docs** | English |
 | **Licence** | LGPL-3.0-or-later ([§10](#10-licensing)) |
 | **Ruby** | 3.3 or newer; Cucumber 9; `cucumber-gherkin` for the converter |
@@ -237,7 +237,7 @@ user-visible change updates the README in the same commit, and the skill templat
 | # | Version | Goal | State |
 |---|---|---|---|
 | V0 | 0.1 | Mouse and keyboard operations, screenshots, chat and API review, review modes with text snapshots, JSON plans, replay, conversion log, fault attribution | done |
-| V1 | 0.2 | Its own repository and CI | next |
+| V1 | 0.2 | Its own repository and CI | done |
 | V2 | 0.3 | Robust recording: wait until the window settles, find targets by accessible name | planned |
 | V3 | 0.4 | Wayland and more platforms | planned |
 | V4 | 0.5 | Reports for people: an HTML page per run with the snapshots beside the review | planned |
@@ -259,12 +259,12 @@ user-visible change updates the README in the same commit, and the skill templat
 - [x] The reviewer says whether a failure lies in the application or in the test tool.
 - [x] Offline unit tests and rubocop.
 
-### V1 — Its own repository (0.2)
+### V1 — Its own repository (0.2.0) — done
 
-- [ ] Move with history (`git subtree split --prefix=ruby/VisualBDD_AI`), see the README.
-- [ ] Licence text, `REUSE.toml`, CI that runs `bundle exec rake` on every push.
-- [ ] Release notes per version (`docs/releases/`), a changelog.
-- [ ] SketchLinux takes the gem from the new repository.
+- [x] Import the SketchLinux subtree history (through `b183f95`).
+- [x] Licence text, `REUSE.toml`, CI that runs `bundle exec rake` on every push.
+- [x] [Changelog](CHANGELOG.md) and [release notes](docs/releases/0.2.0.md).
+- [x] SketchLinux takes the gem from the new repository.
 
 ### V2 — Robust recording (0.3)
 
@@ -307,7 +307,7 @@ user-visible change updates the README in the same commit, and the skill templat
 | A snapshot taken too early | A fixed settle time now; V2: wait until the window settles |
 | API costs | Chat review by default; text modes and diffs; cached system prompt; response cache |
 | Flaky runs (timing, the display) | Rerun a failed scenario alone before reporting; replay from plans |
-| The gem grows tied to SketchLinux | No file outside its folder; everything particular in the settings file; V1 moves it out |
+| The gem grows tied to SketchLinux | No file outside its folder; everything particular in the settings file |
 
 ## 10. Licensing
 

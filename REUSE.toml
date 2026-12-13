@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 SketchLinux contributors
+# SPDX-License-Identifier: CC0-1.0
+version = 1
+
+[[annotations]]
+path = ["**/*.md"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 SketchLinux contributors"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = [".gitignore", ".github/workflows/*.yml", "Gemfile.lock"]
+SPDX-FileCopyrightText = "2026 SketchLinux contributors"
+SPDX-License-Identifier = "CC0-1.0"
