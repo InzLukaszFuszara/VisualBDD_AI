@@ -27,7 +27,7 @@ require_relative "visualbdd_ai/runner"
 # Visual BDD with an AI reviewer. A scenario drives a desktop window with the mouse (and types
 # values only where the window asks for them); a screenshot is taken after every operation; the
 # sequence of screenshots is reviewed against the scenario and the preferred behaviours of the
-# interface, as [INFO], [WARNING] and [ERROR] lines — by Claude in the Claude Code chat by
+# interface, as [INFO], [WARNING] and [ERROR] lines — by Codex or Claude Code by
 # default, or through the Claude API.
 module VisualBDD_AI
 end

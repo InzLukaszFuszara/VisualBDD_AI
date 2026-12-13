@@ -12,7 +12,7 @@ RSpec.describe "the judges", :tmpdir do
   end
 
   describe VisualBDD_AI::ChatJudge do
-    it "is the default and leaves the review to the Claude Code chat" do
+    it "is the default and leaves the review to the chat assistant" do
       expect(VisualBDD_AI::Configuration.new.build_judge).to be_a(described_class)
       expect(described_class.new.review(sequence)).to be_nil
       expect(File).to exist(File.join(sequence.dir, "prompt.md"))

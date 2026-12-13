@@ -22,8 +22,8 @@ replaces exploring the folder. The plan and the normative definitions are in
   `rubocop:disable`.
 - No model identifiers, e-mail addresses or personal paths in commits, code or docs. The one
   exception is the default model of the API judge (`VISUALBDD_AI_MODEL`).
-- The Claude API costs money: never run the API judge, or `judge`, unless asked. Reviews in the
-  chat cost nothing extra.
+- The Claude API costs money: never run the API judge, or `judge`, unless asked. Chat review
+  uses the active assistant session.
 - Do not create pull requests or releases, approve or merge unless asked. No force-push.
 
 ## 2. Map (where things are)
@@ -44,7 +44,7 @@ replaces exploring the folder. The plan and the normative definitions are in
 | Judges, kept API answers, parsing a review | `judges.rb`, `response_cache.rb`, `report.rb` |
 | Cucumber steps and hooks | `cucumber.rb` |
 | The command | `exe/visualbdd_ai`, `cli.rb` (`COMMANDS`), `cli/plans.rb`, `cli/reviews.rb` |
-| Claude Code skill (installed by `install-claude`) | `templates/claude/skills/visual-review/SKILL.md` |
+| Shared skill (`install-codex` or `install-claude`) | `templates/skills/visual-review/SKILL.md` |
 | Errors | `errors.rb` (`Error`, `ForbiddenKey`, `UnknownTarget`, `ReviewError`, `CacheMiss`) |
 | Specs | `spec/*_spec.rb`, helpers in `spec/spec_helper.rb` |
 
@@ -61,7 +61,7 @@ features, targets, preferred behaviours), `features/visual/plans/` (plans and lo
    `recorder.rb`, its checks in `converter/checks.rb` when it can go wrong, its row in the
    README step table and its row in ROADMAP §3.1 if it adds an operation.
 4. Review changes: `prompt.rb` (`INITIAL`) and the skill template, then reinstall the skill
-   where it is used (`bundle exec visualbdd_ai install-claude .` in SketchLinux).
+   where it is used with `bundle exec visualbdd_ai install-codex` or `install-claude`.
 5. A new command or option: `cli.rb`, `cli/*.rb`, the README section *The command*.
 6. In SketchLinux after a change that affects plans: `bundle exec rake visual:convert`, and
    commit the regenerated `features/visual/plans/`.
@@ -102,7 +102,7 @@ Server-side fallbacks are on: an overloaded model may be answered by another one
 ## 5. Reviewing in the chat
 
 1. `visualbdd_ai pending` lists the folders. For each: read `prompt.md`, then the snapshots in
-   order (`.png` with Read, `.txt` as text).
+   order (`.png` with Codex view_image or Claude Code Read, `.txt` as text).
 2. Write `review.txt`: only `[INFO]`, `[WARNING]`, `[ERROR]` lines, each naming its snapshot(s)
    and, for a preferred behaviour, its ID.
 3. For every `[ERROR]`, decide: application or test tool (ROADMAP §3.6), with the evidence.
@@ -122,7 +122,7 @@ Server-side fallbacks are on: an overloaded model may be answered by another one
 
 ## 7. Current design notes (keep short; update when they change)
 
-- Version 0.2.0; plan and sequence formats version 1.
+- Version 0.2.1; plan and sequence formats version 1.
 - The recorder waits a fixed `settle` time (1 s) before each snapshot. No settle detection yet
   (ROADMAP V2).
 - `type … into …` triple-clicks the field first, to select its text, and ends with Return.

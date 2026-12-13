@@ -7,7 +7,7 @@ commands are in [KNOWLEDGE.md](KNOWLEDGE.md); how to use the gem is in [README.m
 
 | | |
 |---|---|
-| **Status** | V1 (0.2.0) brings standalone development and CI. V2 is next. |
+| **Status** | V1 (0.2.0) brings standalone development and CI. 0.2.1 adds Codex review. V2 is next. |
 | **Code, comments, commits, docs** | English |
 | **Licence** | LGPL-3.0-or-later ([§10](#10-licensing)) |
 | **Ruby** | 3.3 or newer; Cucumber 9; `cucumber-gherkin` for the converter |
@@ -39,7 +39,7 @@ where the person looks. Design reviews check that, by hand and rarely.
 
 VisualBDD_AI makes such a review part of a test suite. A Cucumber scenario **drives a real
 desktop window the way a person does**, with the mouse. After every operation a **snapshot** is
-kept. **Claude reviews the whole sequence** against the behaviour the scenario describes and the
+kept. **The assistant reviews the whole sequence** against the behaviour the scenario describes and the
 preferred behaviours of the interface. The review is a series of `[INFO]`, `[WARNING]` and
 `[ERROR]` lines that a person can read and check against the snapshots.
 
@@ -68,7 +68,7 @@ its accessibility tree.
    application was never meant to show are faults of the test, not of the application. The
    reviewer says which side is at fault and why (§3.6).
 6. **The run needs no AI; the review does.** Recording is deterministic and offline. The review
-   happens afterwards: in the Claude Code chat by default (no API key), or through the Claude
+   happens afterwards: in Codex or Claude Code by default (no API key), or through the Claude
    API as an option (CI, batches). The same recorded sequence can be reviewed either way.
 7. **Independent of any application.** The gem has no code, test or file outside its folder
    and knows nothing about SketchLinux. All that is particular to an application lives in the
@@ -142,6 +142,10 @@ One folder per scenario in the output folder: the snapshots, `sequence.json` (fo
 
 ### 3.5 The review `[VB-5]`
 
+Codex and Claude Code share the chat review protocol. Both read `prompt.md` and the
+ordered snapshots and write `review.txt`. The project skill lives under `.agents/skills`
+for Codex and `.claude/skills` for Claude Code. Neither requires an API judge.
+
 The reviewer answers **only** with lines that start with a level tag. A line without a tag
 continues the message before it. Text before the first tag is kept as a warning.
 
@@ -207,7 +211,7 @@ feature files ──► Steps (one vocabulary) ──► Cucumber steps ─┐
 | Recording | `Recorder`, `Sequence` | operations, snapshots, `sequence.json` |
 | Plans | `Converter` (+ `checks`), `Runner` | feature files to JSON plans; replay |
 | Review | `Prompt`, `Diff`, `ChatJudge`, `ApiJudge` (`ClaudeTransport`), `ResponseCache`, `Report` | the request, text diffs, the two judges, kept answers, parsing the lines |
-| Front ends | `cucumber.rb`, `CLI` (`plans`, `reviews`), `exe/visualbdd_ai`, `templates/claude` | Cucumber hooks, the command, the Claude Code skill |
+| Front ends | `cucumber.rb`, `CLI` (`plans`, `reviews`), `exe/visualbdd_ai`, `templates/skills` | Cucumber hooks, the command, the shared chat skill |
 
 The gem has one runtime dependency (`cucumber-gherkin`). The `anthropic` gem is optional and
 loaded only by the API judge.
@@ -217,7 +221,7 @@ loaded only by the API judge.
 The README is the user manual: install, settings file, step table, review modes, targets,
 preferred behaviours, both ways of reviewing, plans, the command and the Ruby API. Every
 user-visible change updates the README in the same commit, and the skill template
-(`templates/claude/skills/visual-review/SKILL.md`) when the review process changes.
+(`templates/skills/visual-review/SKILL.md`) when the review process changes.
 
 ## 6. Quality
 

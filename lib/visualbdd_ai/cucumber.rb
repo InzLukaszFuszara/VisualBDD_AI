@@ -97,7 +97,7 @@ After do |scenario|
   report = VisualBDD_AI.config.build_judge.review(sequence)
   if report.nil?
     VisualBDD_AI::Cucumber.waiting += 1
-    log("Waiting for a review in the Claude Code chat: #{File.join(sequence.dir, VisualBDD_AI::Sequence::PROMPT)}")
+    log("Waiting for Codex or Claude Code: #{File.join(sequence.dir, VisualBDD_AI::Sequence::PROMPT)}")
   else
     log(report.to_s)
     unless report.passed?(strict: VisualBDD_AI.config.strict)
@@ -109,7 +109,7 @@ end
 at_exit do
   waiting = VisualBDD_AI::Cucumber.waiting
   if waiting.positive?
-    warn "\nVisualBDD_AI: #{waiting} sequence(s) in #{VisualBDD_AI.config.output} wait for a review. In Claude " \
-         "Code, ask Claude to review them (skill visual-review), then run: visualbdd_ai verdict"
+    warn "\nVisualBDD_AI: #{waiting} sequence(s) in #{VisualBDD_AI.config.output} wait for review. " \
+         "Ask Codex or Claude Code to use visual-review, then run: visualbdd_ai verdict"
   end
 end
