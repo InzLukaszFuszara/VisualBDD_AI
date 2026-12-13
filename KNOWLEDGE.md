@@ -1,6 +1,6 @@
-# KNOWLEDGE — maintaining VisualBDD_AI with Claude
+# KNOWLEDGE — maintaining VisualBDD_AI
 
-Working notes for an AI assistant (Claude Code) maintaining this gem. Read this file first; it
+Working notes for an AI assistant maintaining this gem. Read this file first; it
 replaces exploring the folder. The plan and the normative definitions are in
 [ROADMAP.md](ROADMAP.md), the user manual in [README.md](README.md).
 
@@ -72,7 +72,7 @@ features, targets, preferred behaviours), `features/visual/plans/` (plans and lo
 ## 4. Commands
 
 ```bash
-cd ruby/VisualBDD_AI
+# From the VisualBDD_AI repository root
 bundle exec rspec                               # unit tests, offline
 bundle exec rspec spec/sequence_spec.rb:42      # one example
 bundle exec rubocop
@@ -122,7 +122,7 @@ Server-side fallbacks are on: an overloaded model may be answered by another one
 
 ## 7. Current design notes (keep short; update when they change)
 
-- Version 0.1.0; plan and sequence formats version 1.
+- Version 0.2.0; plan and sequence formats version 1.
 - The recorder waits a fixed `settle` time (1 s) before each snapshot. No settle detection yet
   (ROADMAP V2).
 - `type … into …` triple-clicks the field first, to select its text, and ends with Return.
@@ -131,5 +131,4 @@ Server-side fallbacks are on: an overloaded model may be answered by another one
 - The API judge sends the whole sequence in one request; the initial prompt is the cached
   system prompt; screens larger than the API's image limits are scaled down.
 - Start steps of a suite return environment variables, which the plans keep for replay.
-- The gem lives in `ruby/VisualBDD_AI` of SketchLinux and is ready to move out (README:
-  *Moving to its own repository*).
+- The standalone CI runs `bundle exec rake` and builds the gem. V2 is next.
