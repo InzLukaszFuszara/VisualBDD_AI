@@ -6,7 +6,7 @@ A Cucumber scenario drives the application's window the way a person does: click
 presses, drags with the left, right and middle button, and the mouse wheel. The keyboard only
 types values where the window asks for them. **After every mouse or keyboard operation the gem
 takes a snapshot**: a screenshot, a text snapshot (what the window says: its controls, values
-and texts) or both, as the scenario's [review mode](#review-modes) asks. Claude then reviews the
+and texts) or both, as the scenario's [review mode](#review-modes) asks. The assistant then reviews the
 whole **sequence** of snapshots against the behaviour the scenario describes and the preferred
 behaviours of the interface. The review is a series of lines, each starting with `[INFO]`,
 `[WARNING]` or `[ERROR]`.
@@ -15,8 +15,8 @@ Feature files also convert to **JSON plans** (`visualbdd_ai convert`): every sce
 and keyboard operations, with the window pixels of each, and its review mode. `visualbdd_ai
 replay` runs a plan again without Cucumber. Problems found while converting go to a log file.
 
-- **By default the review happens in the Claude Code chat.** The run writes the snapshots and
-  a review request; Claude Code reads them and writes the review. No API key is needed.
+- **By default the review happens in Codex or Claude Code.** The run writes the snapshots and
+  a review request. The assistant reads them and writes the review. No API key is needed.
 - **The Claude API is an option** (`VISUALBDD_AI_JUDGE=api`), for runs without a chat, e.g. in
   CI.
 
@@ -38,13 +38,19 @@ gem "VisualBDD_AI", git: "https://github.com/InzLukaszFuszara/VisualBDD_AI", bra
 gem "anthropic", "~> 2.19" # only for the API judge
 ```
 
-Then add the Claude Code skill to your project, so that Claude knows how to review:
+Install the project skill for your chat assistant from the project root.
+You can install both. Each command replaces its own copy of `SKILL.md`.
 
-```bash
-bundle exec visualbdd_ai install-claude
-```
+| Assistant | Command | Project file |
+|---|---|---|
+| ChatGPT Codex | `bundle exec visualbdd_ai install-codex` | `.agents/skills/visual-review/SKILL.md` |
+| Claude Code | `bundle exec visualbdd_ai install-claude` | `.claude/skills/visual-review/SKILL.md` |
 
-It writes `.claude/skills/visual-review/SKILL.md`.
+Open the project in Codex and ask `$visual-review Review the pending visual tests.`
+If the skill is missing, restart the session. For cloud sessions, include the skill in
+the checkout and make the recorded artifacts available in the same workspace.
+Image reviews require access to a local image viewer. Chat review needs no API key.
+The optional `judge` command still uses the Claude API.
 
 ## Setting up a suite
 
@@ -194,7 +200,7 @@ messages, one per line:
 that misses its control, a snapshot taken before the window settled, a wrong text snapshot or
 diff, or an expected result the application was never meant to show. The initial prompt asks
 the reviewer to say in the `[ERROR]` line when the snapshots point to the test tool, and the
-`visual-review` skill has Claude decide, for every failed scenario, which side is at fault and
+`visual-review` skill has the reviewer decide, for every failed scenario, which side is at fault and
 why.
 
 A sequence **passes** without `[ERROR]` lines; with `--strict` (or `VISUALBDD_AI_STRICT=1`) it
@@ -210,11 +216,11 @@ Every scenario leaves a folder in the output folder:
 | `prompt.md` | the review request: the initial prompt, the scenario and the snapshots in order |
 | `review.txt` | the review, once it is written |
 
-### In the Claude Code chat (default)
+### In Codex or Claude Code (default)
 
 1. Run the suite (on a display): `bundle exec cucumber`. Scenarios pass when they could be
    played; their sequences wait for a review.
-2. Ask Claude Code: *review the visual tests*. With the `visual-review` skill it lists the
+2. Ask Codex or Claude Code: *review the visual tests*. With the `visual-review` skill it lists the
    waiting sequences (`visualbdd_ai pending`), reads each `prompt.md` and its images in order,
    writes `review.txt`, and runs `visualbdd_ai verdict`.
 3. `bundle exec visualbdd_ai verdict` exits 0 when every review passed, 1 when one failed and 2
@@ -310,6 +316,7 @@ visualbdd_ai replay PLAN.json [--scenario TEXT]          run a plan or a sequenc
 visualbdd_ai pending [FOLDER]            list the sequences that wait for a review
 visualbdd_ai verdict [FOLDER] [--strict] read the reviews: exit 0 passed, 1 failed, 2 missing
 visualbdd_ai judge [FOLDER] [--all]      review the waiting sequences (or all) through the API
+visualbdd_ai install-codex [PROJECT]     add the visual-review skill to PROJECT/.agents/skills
 visualbdd_ai install-claude [PROJECT]    add the visual-review skill to PROJECT/.claude/skills
 ```
 
@@ -336,7 +343,7 @@ app.stop
 ## Developing
 
 The plan and the assumptions of the project are in [ROADMAP.md](ROADMAP.md), the notes for
-maintaining the gem with Claude Code in [KNOWLEDGE.md](KNOWLEDGE.md).
+maintaining the gem with Codex or Claude Code in [KNOWLEDGE.md](KNOWLEDGE.md).
 
 ```bash
 bundle install

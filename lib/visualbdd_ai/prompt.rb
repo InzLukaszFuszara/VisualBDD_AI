@@ -90,7 +90,7 @@ module VisualBDD_AI
       Diff.hunks(edits).join("\n")
     end
 
-    # The request written out for a reviewer in the Claude Code chat.
+    # The request written out for a reviewer in chat review.
     def markdown(sequence)
       body = parts(sequence).map do |kind, value, text|
         case kind

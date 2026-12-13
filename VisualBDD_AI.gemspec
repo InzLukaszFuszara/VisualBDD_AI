@@ -12,7 +12,7 @@ Gem::Specification.new do |spec|
                      "presses, drags with the left, right and middle button and the wheel, types values " \
                      "only where the window asks for them, and takes a screenshot after every operation. " \
                      "The sequence is reviewed against the scenario and the preferred behaviours of the " \
-                     "interface by Claude: in the Claude Code chat by default, or through the Claude API " \
+                     "interface by Codex or Claude Code in chat by default, or through the Claude API " \
                      "as an option. The review is a series of [INFO], [WARNING] and [ERROR] lines."
   spec.homepage = "https://github.com/InzLukaszFuszara/VisualBDD_AI"
   spec.license = "LGPL-3.0-or-later"

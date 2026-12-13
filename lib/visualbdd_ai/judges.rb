@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 SketchLinux contributors
 # SPDX-License-Identifier: LGPL-3.0-or-later
 module VisualBDD_AI
-  # The default reviewer: Claude in the Claude Code chat. The judge writes the review request
+  # The default reviewer: Codex or Claude Code. The judge writes the review request
   # (prompt.md) next to the screenshots and leaves the review to the chat, which reads the
   # images and writes review.txt; `visualbdd_ai verdict` then gives the result.
   class ChatJudge

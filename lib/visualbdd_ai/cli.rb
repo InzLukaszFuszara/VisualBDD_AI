@@ -22,6 +22,7 @@ module VisualBDD_AI
         pending [FOLDER]           list the sequences that wait for a review
         verdict [FOLDER] [--strict] read the reviews: exit 0 passed, 1 failed, 2 reviews missing
         judge [FOLDER] [--all]     review the waiting sequences (or all) through the Claude API
+        install-codex [PROJECT]    add the visual-review skill to PROJECT/.agents/skills
         install-claude [PROJECT]   add the visual-review skill to PROJECT/.claude/skills
 
       --config FILE loads the suite's settings (default: $VISUALBDD_AI_CONFIG, or visualbdd_ai.rb
@@ -38,10 +39,11 @@ module VisualBDD_AI
       "pending" => proc { |args| pending(folder(args)) },
       "verdict" => proc { |args, _o, flags| verdict(folder(args), strict: strict?(flags)) },
       "judge" => proc { |args, _o, flags| judge(folder(args), all: flags.include?("--all")) },
+      "install-codex" => proc { |args| install_skill(args.first || ".", ".agents") },
       "install-claude" => proc { |args| install_claude(args.first || ".") }
     }.freeze
 
-    TEMPLATE = File.expand_path("../../templates/claude/skills/visual-review/SKILL.md", __dir__)
+    TEMPLATE = File.expand_path("../../templates/skills/visual-review/SKILL.md", __dir__)
 
     def initialize(out: $stdout, err: $stderr, config: nil)
       @out = out
@@ -61,15 +63,17 @@ module VisualBDD_AI
       1
     end
 
-    def install_claude(project)
-      target = File.join(project, ".claude", "skills", "visual-review", "SKILL.md")
+    def install_claude(project) = install_skill(project, ".claude")
+
+    private
+
+    def install_skill(project, directory)
+      target = File.join(project, directory, "skills", "visual-review", "SKILL.md")
       FileUtils.mkdir_p(File.dirname(target))
       FileUtils.cp(TEMPLATE, target)
       @out.puts(target)
       0
     end
-
-    private
 
     def parse(argv)
       options = {}

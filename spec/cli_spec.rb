@@ -47,6 +47,22 @@ RSpec.describe VisualBDD_AI::CLI, :tmpdir do
     expect(described_class.new(out: out, err: err).run(["verdict", File.join(@tmp, "none")])).to eq(2)
   end
 
+  it "installs the Codex skill in the current project alongside Claude Code" do
+    expect(cli.run(["install-claude", @tmp])).to eq(0)
+    Dir.chdir(@tmp) do
+      expect(cli.run(["install-codex"])).to eq(0)
+      skill = File.read(".agents/skills/visual-review/SKILL.md")
+      expect(skill).to eq(File.read(".claude/skills/visual-review/SKILL.md"))
+      expect(skill).to include("view_image", "review.txt", "visualbdd_ai verdict")
+    end
+  end
+
+  it "installs only the requested Codex skill in an explicit project" do
+    expect(cli.run(["install-codex", @tmp])).to eq(0)
+    expect(File).to exist(File.join(@tmp, ".agents/skills/visual-review/SKILL.md"))
+    expect(File).not_to exist(File.join(@tmp, ".claude"))
+  end
+
   it "installs the Claude Code skill" do
     expect(cli.run(["install-claude", @tmp])).to eq(0)
     skill = File.read(File.join(@tmp, ".claude", "skills", "visual-review", "SKILL.md"))

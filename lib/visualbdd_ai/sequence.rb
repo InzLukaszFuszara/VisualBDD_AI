@@ -10,7 +10,7 @@ module VisualBDD_AI
   #
   #   00-start.png, 00-start.txt, 01-….png …  the snapshots
   #   sequence.json                           the manifest, with the replayable steps
-  #   prompt.md                               the review request (for the Claude Code chat)
+  #   prompt.md                               the review request (for chat review)
   #   review.txt                              the review: [INFO], [WARNING] and [ERROR] lines
   class Sequence
     Frame = Data.define(:index, :file, :text_file, :action)
